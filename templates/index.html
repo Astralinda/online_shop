@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="product-grid">
+
+{% for p in products %}
+
+<div class="product">
+
+<img src="/static/images/{{p.image}}">
+
+<h3>{{p.name}}</h3>
+
+<p>RM {{p.price}}</p>
+
+<a href="/add_cart/{{p.id}}">
+<button>Add to Cart</button>
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

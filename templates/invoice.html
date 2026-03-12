@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Invoice</h2>
+
+<table>
+
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Quantity</th>
+<th>Total</th>
+</tr>
+
+{% for item in items %}
+
+<tr>
+
+<td>{{item.name}}</td>
+
+<td>RM {{item.price}}</td>
+
+<td>{{item.qty}}</td>
+
+<td>RM {{item.price * item.qty}}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<h3>Total Payment: RM {{total}}</h3>
+
+<br>
+
+<button onclick="window.print()">Print Invoice</button>
+
+<a href="/">
+<button>Back to Shop</button>
+</a>
+
+{% endblock %}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Online Shop</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f5f5f5;
+}
+
+.header{
+background:#ff6600;
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+}
+
+.nav a{
+color:white;
+margin-left:15px;
+text-decoration:none;
+font-weight:bold;
+}
+
+.container{
+width:90%;
+margin:auto;
+margin-top:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+}
+
+th,td{
+padding:10px;
+border-bottom:1px solid #ddd;
+text-align:left;
+}
+
+button{
+background:#ff6600;
+color:white;
+border:none;
+padding:10px 15px;
+cursor:pointer;
+}
+
+input{
+padding:8px;
+width:100%;
+margin-bottom:10px;
+}
+
+.form-box{
+background:white;
+padding:20px;
+width:350px;
+margin:auto;
+margin-top:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<div class="logo">
+🛒 My Online Shop
+</div>
+
+<div class="nav">
+
+<a href="/">Home</a>
+
+{% if session.get('user_id') %}
+
+<a href="/cart">
+🛒 Cart ({{session.get('cart_count',0)}})
+</a>
+
+<a href="/logout">Logout</a>
+
+{% else %}
+
+<a href="/login">Login</a>
+
+<a href="/register">Register</a>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<div class="container">
+
+{% block content %}
+
+{% endblock %}
+
+</div>
+
+</body>
+</html>
